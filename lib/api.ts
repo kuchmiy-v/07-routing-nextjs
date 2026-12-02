@@ -42,13 +42,6 @@ const normalizedTag = tag?.trim();
     params.tag = normalizedTag;
   }
 
-  const noteApi = axios.create({
-  baseURL: 'https://notehub-public.goit.study/api',
-  headers: {
-    Authorization: `Bearer ${token}`,
-  },
-});
-
   const response = await noteApi.get<FetchNotesResponse>('/notes', {
     params,
   });
